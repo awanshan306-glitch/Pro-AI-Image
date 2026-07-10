@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro AI Image Generator - AI Tools for Creators</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A1A2E;
+            --accent: #E94560;
+            --light-bg: #F5F5F5;
+            --text-dark: #1A1A2E;
+            --text-light: #FFFFFF;
+            --border: #E0E0E0;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --error: #F44336;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 8px 16px rgba(233, 69, 96, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background-color: #1A1A2E;
+            color: var(--text-light);
+        }
+
+        /* Header Navigation */
+        header {
+            background: white;
+            border-bottom: 2px solid var(--accent);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode header {
+            background-color: #2A2A3E;
+            border-bottom-color: var(--accent);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .logo {
+            color: var(--accent);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        body.dark-mode nav a {
+            color: var(--text-light);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-small {
+            border: none;
+            background: var(--light-bg);
+            border-radius: 6px;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        body.dark-mode .btn-small {
+            background-color: #3A3A4E;
+            color: var(--text-light);
+        }
+
+        .btn-small:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .auth-btn {
+            background: var(--accent);
+            color: white !important;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body.dark-mode .hero p {
+            color: #AAA;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #d63654);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--text-dark);
+            border: 2px solid var(--primary);
+        }
+
+        body.dark-mode .btn-secondary {
+            background-color: #3A3A4E;
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode .stats-section {
+            background-color: #2A2A3E;
+        }
+
+        .stat {
+            text-align: center;
+            animation: slideIn 0.6s ease-out backwards;
+        }
+
+        .stat:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .stat:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .stat:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        body.dark-mode .stat-label {
+            color: #AAA;
+        }
+
+        /* Tools Grid */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .tool-card {
+            background-color: #2A2A3E;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1), transparent);
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-card:hover::before {
+            top: -20%;
+            right: -20%;
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        body.dark-mode .tool-card h3 {
+            color: var(--accent);
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        body.dark-mode .tool-card p {
+            color: #AAA;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Blog Section */
+        .blog-section {
+            margin-bottom: 4rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-mode .blog-card {
+            background-color: #2A2A3E;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.75rem;
+        }
+
+        body.dark-mode .blog-meta {
+            color: #777;
+        }
+
+        .blog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        body.dark-mode .blog-card h3 {
+            color: var(--accent);
+        }
+
+        .blog-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        body.dark-mode .blog-card p {
+            color: #AAA;
+        }
+
+        .blog-traffic {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .traffic-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--light-bg);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        body.dark-mode .traffic-bar {
+            background-color: #3A3A4E;
+        }
+
+        .traffic-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #ff6b7a);
+            border-radius: 2px;
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+            to {
+                width: var(--traffic-width);
+            }
+        }
+
+        /* Analytics Dashboard */
+        .analytics-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        body.dark-mode .analytics-section {
+            background-color: #2A2A3E;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .metric-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .metric-card {
+            background-color: #3A3A4E;
+        }
+
+        .metric-card:hover {
+            transform: translateX(5px);
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .metric-label {
+            color: #AAA;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        body.dark-mode .modal-content {
+            background-color: #2A2A3E;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .modal-close {
+            color: var(--text-light);
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--accent);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(233, 69, 96, 0.05);
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(233, 69, 96, 0.1) 50%, transparent 60%);
+            animation: scan 2s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .upload-area:hover {
+            background: rgba(233, 69, 96, 0.1);
+            border-color: var(--primary);
+        }
+
+        .upload-area.dragover {
+            background: rgba(233, 69, 96, 0.15);
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--accent);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background-color: #3A3A4E;
+            color: var(--text-light);
+            border-color: #4A4A5E;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .tabs {
+            border-bottom-color: #3A3A4E;
+        }
+
+        .tab {
+            padding: 1rem 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #666;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .tab {
+            color: #AAA;
+        }
+
+        .tab.active {
+            color: var(--accent);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        /* Social Share */
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .share-btn {
+            background-color: #3A3A4E;
+            border-color: #4A4A5E;
+            color: var(--text-light);
+        }
+
+        .share-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), #0f0f1f);
+            color: white;
+            margin-top: 4rem;
+            padding: 3.5rem 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1), transparent);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .footer-section:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .footer-section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .footer-section:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .footer-section p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: #DDD;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #CCC;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(233, 69, 96, 0.2);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 2rem;
+            text-align: center;
+            color: #AAA;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .newsletter-form button {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #d63654;
+            transform: translateY(-2px);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+            border-left: 4px solid;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-color: #4CAF50;
+        }
+
+        .alert-error {
+            background: #FFEBEE;
+            color: #C62828;
+            border-color: #F44336;
+        }
+
+        body.dark-mode .alert-success {
+            background: rgba(76, 175, 80, 0.15);
+            border-color: #4CAF50;
+            color: #81C784;
+        }
+
+        body.dark-mode .alert-error {
+            background: rgba(244, 67, 54, 0.15);
+            border-color: #F44336;
+            color: #EF9A9A;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-section {
+                padding: 1.5rem;
+            }
+
+            .tool-card {
+                padding: 1.5rem;
+            }
+
+            .tool-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Pro AI <span>Image</span></a>
+        <nav>
+            <a href="#tools">Tools</a>
+            <a href="#blog">Blog</a>
+            <a href="#analytics">Analytics</a>
+        </nav>
+        <div class="header-controls">
+            <button class="btn-small" onclick="toggleLanguage()">EN/اردو</button>
+            <button class="btn-small" onclick="toggleTheme()">🌙</button>
+            <button class="btn-small auth-btn" onclick="openAuthModal()">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Alert Messages -->
+        <div class="alert alert-success" id="successAlert"></div>
+        <div class="alert alert-error" id="errorAlert"></div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Create Amazing Images with AI</h1>
+            <p>Professional-grade AI tools for text-to-image generation, enhancement, and editing. Trusted by creators worldwide.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="openTool('text-to-image')">🚀 Get Started Free</button>
+                <button class="btn btn-secondary" onclick="openModal('pricingModal')">View Pricing</button>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">2.5M</div>
+                <div class="stat-label">Images Created</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+
+        <!-- Tools Section -->
+        <div class="blog-section" id="tools">
+            <h2 class="section-title">Powerful AI Tools</h2>
+            <div class="tools-grid" id="toolsGrid"></div>
+        </div>
+
+        <!-- Blog Section -->
+        <div class="blog-section" id="blog">
+            <h2 class="section-title">Top Blog Posts This Quarter</h2>
+            <div class="blog-grid" id="blogGrid"></div>
+        </div>
+
+        <!-- Analytics Dashboard -->
+        <div class="analytics-section" id="analytics">
+            <h2 class="section-title">Performance Metrics</h2>
+            <div class="analytics-grid" id="analyticsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('login')">Login</button>
+                <button class="tab" onclick="switchTab('signup')">Signup</button>
+            </div>
+            
+            <div id="login-tab">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary);">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+                </form>
+            </div>
+
+            <div id="signup-tab" style="display: none;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary);">Create Account</h2>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool Modal -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('toolModal')">✕</button>
+            <div id="toolModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div class="modal" id="pricingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('pricingModal')">✕</button>
+            <h2 style="text-align: center; margin-bottom: 0.5rem; color: var(--primary);">Simple Pricing</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Choose the perfect plan for your needs</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="background: var(--light-bg); padding: 2rem; border-radius: 12px; border: 2px solid transparent;">
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Free</h3>
+                    <div style="font-size: 2rem; color: var(--accent); font-weight: 900; margin: 1rem 0;">$0</div>
+                    <p style="color: #666; margin-bottom: 1rem;">Forever free</p>
+                    <ul style="list-style: none; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">✓ 5 images/month</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Basic tools</li>
+                        <li>✓ Community support</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width: 100%;">Get Started</button>
+                </div>
+                <div style="background: linear-gradient(135deg, var(--accent), #d63654); padding: 2rem; border-radius: 12px; color: white; border: 2px solid var(--accent); transform: scale(1.05);">
+                    <h3 style="color: white; margin-bottom: 0.5rem;">Pro ⭐</h3>
+                    <div style="font-size: 2rem; font-weight: 900; margin: 1rem 0;">$9.99</div>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">per month</p>
+                    <ul style="list-style: none; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">✓ 500 images/month</li>
+                        <li style="margin-bottom: 0.5rem;">✓ All AI tools</li>
+                        <li style="margin-bottom: 0.5rem;">✓ 4K quality</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; background: white; color: var(--accent);">Upgrade Now</button>
+                </div>
+                <div style="background: var(--light-bg); padding: 2rem; border-radius: 12px; border: 2px solid transparent;">
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Enterprise</h3>
+                    <div style="font-size: 2rem; color: var(--accent); font-weight: 900; margin: 1rem 0;">Custom</div>
+                    <p style="color: #666; margin-bottom: 1rem;">Custom pricing</p>
+                    <ul style="list-style: none; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;">✓ Unlimited images</li>
+                        <li style="margin-bottom: 0.5rem;">✓ All features</li>
+                        <li style="margin-bottom: 0.5rem;">✓ 8K quality</li>
+                        <li>✓ 24/7 support</li>
+                    </ul>
+                    <button class="btn btn-secondary" style="width: 100%;">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Pro AI Image</h4>
+                <p>The leading AI image generation platform trusted by creators, designers, and enterprises worldwide. Transform your ideas into stunning visuals instantly.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com/share/1EaBHrNZj1/" target="_blank" title="Facebook">f</a>
+                    <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+                    <a href="https://linkedin.com" target="_blank" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>AI Tools</h4>
+                <ul>
+                    <li><a href="#" onclick="openTool('text-to-image'); return false;">→ Text to Image</a></li>
+                    <li><a href="#" onclick="openTool('bg-remover'); return false;">→ Background Remover</a></li>
+                    <li><a href="#" onclick="openTool('upscaler'); return false;">→ Image Upscaler</a></li>
+                    <li><a href="#" onclick="openTool('enhancer'); return false;">→ Image Enhancer</a></li>
+                    <li><a href="#" onclick="openTool('logo-gen'); return false;">→ Logo Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">→ Documentation</a></li>
+                    <li><a href="#">→ API Reference</a></li>
+                    <li><a href="#">→ Tutorials</a></li>
+                    <li><a href="#">→ Community</a></li>
+                    <li><a href="#">→ Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Get updates on new features and AI trends delivered to your inbox.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="your@email.com">
+                    <button type="submit">Subscribe</button>
+                </div>
+                <h4 style="margin-top: 2rem;">Legal</h4>
+                <ul>
+                    <li><a href="#">→ Privacy Policy</a></li>
+                    <li><a href="#">→ Terms of Service</a></li>
+                    <li><a href="#">→ Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Pro AI Image Generator. All rights reserved.</p>
+            <p>🌍 English + اردو Support | 🚀 Powered by Advanced AI</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tools Data
+        const tools = [
+            { id: 'text-to-image', name: 'Text to Image', icon: '✨', desc: 'Generate stunning images from text descriptions', featured: true },
+            { id: 'bg-remover', name: 'Background Remover', icon: '🎨', desc: 'Remove backgrounds instantly with AI' },
+            { id: 'prompt-gen', name: 'Prompt Generator', icon: '💭', desc: 'Create perfect AI prompts automatically' },
+            { id: 'upscaler', name: 'Image Upscaler (HD)', icon: '📈', desc: 'Enlarge images up to 4x resolution' },
+            { id: 'enhancer', name: 'Image Enhancer', icon: '⚡', desc: 'Improve image quality and clarity' },
+            { id: 'object-remover', name: 'Object Remover', icon: '🔧', desc: 'Remove unwanted objects from photos' },
+            { id: 'face-restore', name: 'Face Restore', icon: '👤', desc: 'Enhance and restore face quality' },
+            { id: 'variations', name: 'AI Image Variations', icon: '🔄', desc: 'Generate variations of your images', featured: true },
+            { id: 'logo-gen', name: 'AI Logo Generator', icon: '🎯', desc: 'Create custom logos instantly' },
+            { id: 'thumbnail', name: 'AI Thumbnail Generator', icon: '📹', desc: 'Generate YouTube thumbnails' },
+            { id: 'qr-code', name: 'AI QR Code Generator', icon: '📲', desc: 'Create stylish QR codes' },
+        ];
+
+        // Blog Posts Data with Traffic
+        const blogPosts = [
+            { 
+                title: 'Text-to-Image Generation: The Future is Here', 
+                views: 12500, 
+                date: 'Oct 15, 2024',
+                icon: '✨',
+                excerpt: 'Discover how AI is transforming creative industries with text-to-image generation.'
+            },
+            { 
+                title: 'Best Practices for AI Image Prompts', 
+                views: 8900, 
+                date: 'Oct 10, 2024',
+                icon: '💡',
+                excerpt: 'Master the art of writing effective prompts for better AI image results.'
+            },
+            { 
+                title: 'Background Removal: A Game Changer', 
+                views: 7650, 
+                date: 'Oct 5, 2024',
+                icon: '🎨',
+                excerpt: 'Learn how AI-powered background removal is revolutionizing photo editing.'
+            },
+            { 
+                title: 'Upscaling Images without Quality Loss', 
+                views: 6200, 
+                date: 'Sep 30, 2024',
+                icon: '📈',
+                excerpt: 'Explore advanced techniques for enlarging images while maintaining clarity.'
+            },
+            { 
+                title: 'AI for Professional Designers', 
+                views: 5800, 
+                date: 'Sep 25, 2024',
+                icon: '🎯',
+                excerpt: 'How professional designers are using AI tools to enhance productivity.'
+            },
+            { 
+                title: 'Creating Viral Thumbnails with AI', 
+                views: 4500, 
+                date: 'Sep 20, 2024',
+                icon: '📹',
+                excerpt: 'Tips and tricks for generating engaging YouTube thumbnails with AI.'
+            }
+        ];
+
+        // Analytics Data
+        const analytics = [
+            { label: 'Total Images Generated', value: '2.5M+', icon: '🖼️' },
+            { label: 'Monthly Active Users', value: '50K+', icon: '👥' },
+            { label: 'API Calls (Monthly)', value: '150M+', icon: '⚙️' },
+            { label: 'Average Response Time', value: '2.3s', icon: '⚡' },
+        ];
+
+        let currentLanguage = 'en';
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        // Initialize
+        function init() {
+            if (isDarkMode) document.body.classList.add('dark-mode');
+            renderTools();
+            renderBlog();
+            renderAnalytics();
+        }
+
+        // Render Tools
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            grid.innerHTML = tools.map(tool => `
+                <div class="tool-card" onclick="openTool('${tool.id}')">
+                    <div class="tool-icon">${tool.icon}</div>
+                    <h3>${tool.name}</h3>
+                    <p>${tool.desc}</p>
+                    ${tool.featured ? '<span class="tool-badge">✅ Featured</span>' : ''}
+                </div>
+            `).join('');
+        }
+
+        // Render Blog
+        function renderBlog() {
+            const grid = document.getElementById('blogGrid');
+            const maxViews = Math.max(...blogPosts.map(p => p.views));
+            
+            grid.innerHTML = blogPosts.map(post => {
+                const percentage = (post.views / maxViews * 100).toFixed(0);
+                return `
+                    <div class="blog-card">
+                        <div class="blog-image">${post.icon}</div>
+                        <div class="blog-content">
+                            <div class="blog-meta">
+                                <span>${post.date}</span>
+                                <span>${post.views.toLocaleString()} views</span>
+                            </div>
+                            <h3>${post.title}</h3>
+                            <p>${post.excerpt}</p>
+                            <div class="blog-traffic">
+                                <span>📊 Trending</span>
+                            </div>
+                            <div class="traffic-bar">
+                                <div class="traffic-fill" style="--traffic-width: ${percentage}%"></div>
+                            </div>
+                            <div class="share-buttons" style="margin-top: 1rem;">
+                                <button class="share-btn" onclick="sharePost('facebook', '${post.title}')">📘 Share</button>
+                                <button class="share-btn" onclick="sharePost('twitter', '${post.title}')">𝕏 Tweet</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Analytics
+        function renderAnalytics() {
+            const grid = document.getElementById('analyticsGrid');
+            grid.innerHTML = analytics.map(item => `
+                <div class="metric-card">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">${item.icon}</div>
+                    <div class="metric-label">${item.label}</div>
+                    <div class="metric-value">${item.value}</div>
+                </div>
+            `).join('');
+        }
+
+        // Open Tool
+        function openTool(toolId) {
+            const tool = tools.find(t => t.id === toolId);
+            const content = `
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem;">${tool.name}</h2>
+                <div class="upload-area" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="upload-icon">📤</div>
+                    <p style="margin-bottom: 0.5rem; font-weight: 600; position: relative; z-index: 1;">Drag & Drop your image here</p>
+                    <p style="color: #999; font-size: 0.9rem; position: relative; z-index: 1;">or click to browse</p>
+                </div>
+                <div class="form-group">
+                    <label>Quality Settings</label>
+                    <select>
+                        <option>High Quality (4K)</option>
+                        <option>Standard Quality</option>
+                        <option>Draft Mode</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="processImage('${toolId}')" style="width: 100%; margin-bottom: 0.5rem;">⚡ Process Image</button>
+                <button class="btn btn-secondary" onclick="downloadImage()" style="width: 100%; margin-bottom: 1rem;">📥 Download (PNG/JPG/WebP)</button>
+                <div class="share-buttons">
+                    <button class="share-btn" onclick="sharePost('facebook', '${tool.name}')">📘 Facebook</button>
+                    <button class="share-btn" onclick="sharePost('twitter', '${tool.name}')">𝕏 Twitter</button>
+                </div>
+            `;
+            document.getElementById('toolModalContent').innerHTML = content;
+            openModal('toolModal');
+        }
+
+        // Handle Drag & Drop
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            showAlert('✅ Image uploaded successfully!', 'success');
+        }
+
+        // Process Image
+        function processImage(toolId) {
+            const tool = tools.find(t => t.id === toolId);
+            showAlert(`⏳ Processing with ${tool.name}...`, 'success');
+            setTimeout(() => {
+                showAlert('✅ Image processed successfully!', 'success');
+            }, 2000);
+        }
+
+        // Download Image
+        function downloadImage() {
+            showAlert('📥 Preparing download...', 'success');
+            setTimeout(() => {
+                showAlert('✅ Download started!', 'success');
+            }, 1000);
+        }
+
+        // Share Post
+        function sharePost(platform, title) {
+            const text = `Check out "${title}" on Pro AI Image Generator!`;
+            const url = window.location.href;
+            
+            if (platform === 'facebook') {
+                window.open(`https://www.facebook.com/share/1EaBHrNZj1/?quote=${encodeURIComponent(text)}`, '_blank');
+            } else if (platform === 'twitter') {
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+            }
+            showAlert('🚀 Sharing...', 'success');
+        }
+
+        // Auth Functions
+        function openAuthModal() {
+            openModal('authModal');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            showAlert('✅ Login successful! Welcome back!', 'success');
+            closeModal('authModal');
+            document.querySelector('.auth-btn').textContent = '👤';
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            showAlert('✅ Account created successfully!', 'success');
+            closeModal('authModal');
+            setTimeout(() => switchTab('login'), 500);
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Tab Functions
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('[id$="-tab"]').forEach(t => t.style.display = 'none');
+            document.getElementById(tab + '-tab').style.display = 'block';
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ur' : 'en';
+            document.documentElement.lang = currentLanguage;
+            showAlert(currentLanguage === 'en' ? '🌍 Language: English' : '🌍 لینگویج: اردو', 'success');
+        }
+
+        // Alert Functions
+        function showAlert(message, type) {
+            const alert = document.getElementById(type === 'success' ? 'successAlert' : 'errorAlert');
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 4000);
+        }
+
+        // Close modals on outside click
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
